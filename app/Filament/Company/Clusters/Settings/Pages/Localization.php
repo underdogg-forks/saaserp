@@ -6,26 +6,26 @@ use App\Enums\Setting\DateFormat;
 use App\Enums\Setting\NumberFormat;
 use App\Enums\Setting\TimeFormat;
 use App\Enums\Setting\WeekStart;
-use App\Filament\Company\Clusters\Settings;
+use App\Filament\Company\Clusters\Settings\SettingsCluster;
 use App\Models\Setting\CompanyProfile as CompanyProfileModel;
 use App\Models\Setting\Localization as LocalizationModel;
 use App\Services\CompanySettingsService;
 use App\Utilities\Localization\Timezone;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
-use Filament\Forms\Components\Component;
-use Filament\Forms\Components\Group;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Form;
-use Filament\Forms\Get;
-use Filament\Forms\Set;
 use Filament\Notifications\Notification;
 use Filament\Pages\Concerns\InteractsWithFormActions;
 use Filament\Pages\Page;
-use Filament\Support\Enums\MaxWidth;
+use Filament\Schemas\Components\Component;
+use Filament\Schemas\Components\FusedGroup;
+use Filament\Schemas\Components\Group;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
 use Filament\Support\Exceptions\Halt;
-use Guava\FilamentClusters\Forms\Cluster;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
@@ -34,7 +34,7 @@ use Livewire\Attributes\Locked;
 use function Filament\authorize;
 
 /**
- * @property Form $form
+ * @property \Filament\Schemas\Schema $form
  */
 class Localization extends Page
 {
@@ -42,9 +42,9 @@ class Localization extends Page
 
     protected static ?string $title = 'Localization';
 
-    protected static string $view = 'filament.company.pages.setting.localization';
+    protected string $view = 'filament.company.pages.setting.localization';
 
-    protected static ?string $cluster = Settings::class;
+    protected static ?string $cluster = SettingsCluster::class;
 
     public ?array $data = [];
 
@@ -61,9 +61,9 @@ class Localization extends Page
         return translate(static::$title);
     }
 
-    public function getMaxContentWidth(): MaxWidth | string | null
+    public function getMaxContentWidth(): Width | string | null
     {
-        return MaxWidth::ScreenTwoExtraLarge;
+        return Width::ScreenTwoExtraLarge;
     }
 
     public function mount(): void
@@ -105,10 +105,10 @@ class Localization extends Page
             ->title(__('filament-panels::resources/pages/edit-record.notifications.saved.title'));
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 $this->getGeneralSection(),
                 $this->getDateAndTimeSection(),
                 $this->getFinancialAndFiscalSection(),
@@ -174,7 +174,7 @@ class Localization extends Page
                     ->boolean($beforeNumber, $afterNumber, $selectPosition),
                 Group::make()
                     ->schema([
-                        Cluster::make([
+                        FusedGroup::make([
                             Select::make('fiscal_year_end_month')
                                 ->softRequired()
                                 ->options(array_combine(range(1, 12), array_map(static fn ($month) => company_today()->month($month)->monthName, range(1, 12))))

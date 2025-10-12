@@ -1,13 +1,13 @@
 @php
     use App\Models\Accounting\Bill;
-    use App\Filament\Company\Resources\Accounting\TransactionResource;
-    use App\Filament\Company\Resources\Purchases\BillResource\Pages\ViewBill;
-    use App\Filament\Company\Resources\Sales\InvoiceResource\Pages\ViewInvoice;
+    use App\Filament\Company\Resources\Accounting\Transactions\TransactionResource;
+    use App\Filament\Company\Resources\Purchases\Bills\Pages\ViewBill;
+    use App\Filament\Company\Resources\Sales\Invoices\Pages\ViewInvoice;
 
     $iconPosition = \Filament\Support\Enums\IconPosition::After;
 @endphp
 
-<table class="w-full table-auto min-w-[50rem] divide-y divide-gray-200 dark:divide-white/5">
+<table class="w-full table-auto min-w-200 divide-y divide-gray-200 dark:divide-white/5">
     <x-company.tables.header :headers="$report->getHeaders()" :alignmentClass="[$report, 'getAlignmentClass']"/>
     @foreach($report->getCategories() as $categoryIndex => $category)
         <tbody class="divide-y divide-gray-200 dark:divide-white/5">

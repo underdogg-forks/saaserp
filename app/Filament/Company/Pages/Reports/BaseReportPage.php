@@ -14,8 +14,9 @@ use App\Support\Column;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Set;
 use Filament\Pages\Page;
+use Filament\Panel;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Support\Enums\IconPosition;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
@@ -67,7 +68,7 @@ abstract class BaseReportPage extends Page
         return false;
     }
 
-    public static function getSlug(): string
+    public static function getSlug(?Panel $panel = null): string
     {
         $prefix = Reports::getSlug() . '/';
 
@@ -233,7 +234,7 @@ abstract class BaseReportPage extends Page
                 ->label('Export')
                 ->button()
                 ->outlined()
-                ->dropdownWidth('max-w-[7rem]')
+                ->dropdownWidth('max-w-28')
                 ->dropdownPlacement('bottom-end')
                 ->icon('heroicon-m-chevron-down')
                 ->iconPosition(IconPosition::After),
